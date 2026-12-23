@@ -1,3 +1,4 @@
+
 # OpenCart Playwright Automation Framework
 
 ## 1. Project Overview
@@ -6,7 +7,8 @@ Enterprise-oriented UI automation framework built using Playwright and TypeScrip
 
 Application: https://awesomeqa.com/ui/
 
-Architecture:
+### Architecture
+
 - Page Object Model (POM)
 - Reusable Component Object Model
 - Custom Playwright Fixtures
@@ -14,7 +16,7 @@ Architecture:
 - Centralized Logging and Error Handling
 - Screenshot and Trace Management
 - Cross-browser Execution
-- CI/CD Integration (planned)
+- GitHub Actions CI/CD Integration
 
 ## 2. Technology Stack
 
@@ -24,10 +26,11 @@ Architecture:
 - dotenv
 - cross-env
 - Git and GitHub
+- GitHub Actions
 
 ## 3. Prerequisites
 
-- Node.js
+- Node.js 22
 - npm
 - Git
 - Visual Studio Code
@@ -37,14 +40,14 @@ Architecture:
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/gsquare23/OpenCartPlaywrightFramework.git
 cd OpenCartPlaywrightFramework
 ```
 
 Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Install Playwright browsers:
@@ -55,6 +58,8 @@ npx playwright install
 
 ## 5. Environment Configuration
 
+The framework supports QA and staging environments.
+
 Create `.env.qa`:
 
 ```env
@@ -62,9 +67,18 @@ BASE_URL=https://awesomeqa.com/ui/
 ENV=qa
 ```
 
-Create `.env.staging` with your actual staging URL.
+Create `.env.staging`:
 
-Never commit environment secrets.
+```env
+BASE_URL=https://your-staging-url.com/
+ENV=staging
+```
+
+Replace the staging URL with your actual application URL.
+
+Environment files are excluded from Git using `.gitignore`.
+
+The `.env.example` file provides the environment variable template.
 
 ## 6. Test Execution
 
@@ -98,6 +112,8 @@ Run critical tests:
 npm run test:critical
 ```
 
+### Cross-browser Execution
+
 Run Chromium:
 
 ```bash
@@ -116,42 +132,108 @@ Run WebKit:
 npm run test:webkit
 ```
 
-Run TypeScript validation:
+### Debugging
+
+Run tests in headed mode:
+
+```bash
+npm run test:headed
+```
+
+Run Playwright Inspector:
+
+```bash
+npm run test:debug
+```
+
+### TypeScript Validation
 
 ```bash
 npm run typecheck
 ```
 
-## 7. Reports
+## 7. Reports and Diagnostics
 
-Open the HTML report:
+Generate and open the HTML report:
 
 ```bash
 npm run report
 ```
 
-Screenshots, videos, and traces are configured for failure diagnostics.
+The framework is configured with:
 
-## 8. Project Structure
+- HTML and list reporters
+- Screenshots on test failure
+- Video recording retained on failure
+- Trace recording on first retry
+- Failure screenshot attachments through custom fixtures
+- Centralized execution logging
 
-- `src/config` – Environment configuration
-- `src/pages` – Page Object classes
-- `src/components` – Reusable UI components
-- `src/fixtures` – Custom fixtures and global setup
-- `src/utils` – Logging, waits, screenshots, error handling
-- `src/test-data` – External test data
-- `tests` – UI automation test suites
+## 8. GitHub Actions CI/CD
 
-## 9. Current UI Test Coverage
+GitHub Actions is configured to execute UI smoke tests.
 
-HomePage:
-1. Verify homepage loads successfully.
+Workflow location:
+
+`.github/workflows/playwright.yml`
+
+The workflow:
+
+- Triggers on push and pull requests to main/master.
+- Supports manual execution.
+- Uses a Chromium, Firefox, and WebKit browser matrix.
+- Installs dependencies and required browsers.
+- Runs smoke tests independently for each browser.
+- Uploads Playwright reports and test results as artifacts.
+
+## 9. Project Structure
+
+```text
+src/
+├── api/
+├── components/
+│   ├── BaseComponent.ts
+│   └── HeaderComponent.ts
+├── config/
+│   └── environment.config.ts
+├── fixtures/
+│   ├── global-setup.ts
+│   └── test-fixtures.ts
+├── pages/
+│   └── HomePage.ts
+├── test-data/
+│   └── homepage.data.ts
+├── types/
+└── utils/
+    ├── ErrorHandler.ts
+    ├── logger.ts
+    ├── ScreenshotUtils.ts
+    └── WaitUtils.ts
+
+tests/
+├── api/
+├── database/
+├── e2e/
+├── regression/
+└── smoke/
+    └── homepage.spec.ts
+
+.github/
+└── workflows/
+    └── playwright.yml
+```
+
+## 10. Current UI Test Coverage
+
+### Homepage
+
+1. Verify OpenCart homepage loads successfully.
 2. Verify product search functionality.
 
-## 10. Framework Development
+## 11. Future Enhancements
 
-Future enhancements:
-- GitHub Actions CI/CD
-- API automation
-- Database integration
+- API automation using Playwright APIRequestContext or REST Assured
+- Database validation
+- Expanded regression and end-to-end coverage
 - Enhanced reporting and diagnostics
+- Additional test data management

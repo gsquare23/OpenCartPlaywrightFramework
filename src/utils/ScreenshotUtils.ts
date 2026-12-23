@@ -1,5 +1,4 @@
-import {type Page} from '@playwright/test';
-
+import { type Page } from '@playwright/test';
 import path from 'path';
 import fs from 'fs';
 
@@ -13,17 +12,22 @@ export class ScreenshotUtils {
         screenshotName: string
     ): Promise<string> {
 
-        if (!fs.existsSync(this.screenshotDirectory)) {
-            fs.mkdirSync(this.screenshotDirectory, {
-                recursive: true
-            });
-        }
+        // Create screenshot directory if it doesn't exist
+        await fs.promises.mkdir(this.screenshotDirectory, {
+            recursive: true
+        });
 
+        // Sanitize screenshot filename
+        const sanitizedName = screenshotName
+            .replace(/[^a-zA-Z0-9_-]/g, '_');
+
+        // Generate unique filename
         const filePath = path.join(
             this.screenshotDirectory,
-            `${screenshotName}-${Date.now()}.png`
+            `${sanitizedName}-${Date.now()}.png`
         );
 
+        // Capture full-page screenshot
         await page.screenshot({
             path: filePath,
             fullPage: true

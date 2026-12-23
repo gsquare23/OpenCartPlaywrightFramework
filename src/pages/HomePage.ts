@@ -1,55 +1,50 @@
-import {Locator, Page} from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { Logger } from '../utils/logger';
 import { HeaderComponent } from '../components/HeaderComponent';
 
+export class HomePage {
 
-export class HomePage{
+    private readonly page: Page;
 
-    //Page instance 
-    private readonly page :Page;
+    readonly header: HeaderComponent;
+    readonly searchResults: Locator;
 
-    readonly header:HeaderComponent;
-    readonly searchResults:Locator;
+    constructor(page: Page) {
 
-    //Locators 
-    private readonly logo:Locator;
-        // private readonly searchBox:Locator;
-        // private readonly searchButton:Locator;
-        // 
-
-    //Constructor 
-    constructor(page:Page){
         this.page = page;
-        this.logo = page.locator("#logo");
-            // this.searchBox = page.locator('input[name="search"]');
-            // this.searchButton = page.locator('.input-group-btn');
 
-        this.header = new HeaderComponent(page);    
+        this.header = new HeaderComponent(page);
+
         this.searchResults = page.locator('.product-thumb');
     }
 
-    //Navigate to Homepage
-    async navigate():Promise<void>{
-         Logger.info('Navigating to OpenCart homepage');
+    // Navigate to homepage
+    async navigate(): Promise<void> {
+
+        Logger.info('Navigating to OpenCart homepage');
+
         await this.page.goto('./');
     }
 
-    //Verify homepage Logo visibility 
-    async isLogoVisible(): Promise<boolean>{
-        return await this.logo.isVisible();
+    // Verify homepage logo visibility
+    async isLogoVisible(): Promise<boolean> {
+
+        return await this.header.logo.isVisible();
     }
 
-   async searchProduct(productName: string): Promise<void> {
-    Logger.info(`Searching for product: ${productName}`);
+    // Search for a product
+    async searchProduct(productName: string): Promise<void> {
 
-    await this.header.searchProduct(productName);
+        Logger.info(`Searching for product: ${productName}`);
 
-    Logger.info(`Search submitted for product: ${productName}`);
+        await this.header.searchProduct(productName);
+
+        Logger.info(`Search submitted for product: ${productName}`);
     }
 
-      // Get search results count
+    // Get search results count
     async getSearchResultsCount(): Promise<number> {
+
         return await this.searchResults.count();
     }
-
 }

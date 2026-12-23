@@ -4,6 +4,14 @@ import path from 'path';
 
 const environment = process.env.ENV || 'qa';
 
+const supportedEnvironments = ['qa', 'staging'];
+
+if (!supportedEnvironments.includes(environment)) {
+    throw new Error(
+        `Unsupported environment: ${environment}. Supported environments: ${supportedEnvironments.join(', ')}`
+    );
+}
+
 const envFilePath = path.resolve(
     process.cwd(),
     `.env.${environment}`

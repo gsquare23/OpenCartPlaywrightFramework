@@ -25,18 +25,31 @@ export const test = base.extend<TestFixtures>({
                 `Test failed: ${testInfo.title}`
             );
 
-            const screenshot = await page.screenshot({
-                fullPage: true
-            });
+            try {
 
-            await testInfo.attach('failure-screenshot', {
-                body: screenshot,
-                contentType: 'image/png'
-            });
+                const screenshot = await page.screenshot({
+                    fullPage: true
+                });
 
-            Logger.error(
-                `Failure screenshot attached for: ${testInfo.title}`
-            );
+                await testInfo.attach('failure-screenshot', {
+                    body: screenshot,
+                    contentType: 'image/png'
+                });
+
+                Logger.info(
+                    `Failure screenshot attached: ${testInfo.title}`
+                );
+
+            } catch (error: unknown) {
+
+                Logger.error(
+                    `Unable to capture failure screenshot: ${
+                        error instanceof Error
+                            ? error.message
+                            : String(error)
+                    }`
+                );
+            }
         }
     }
 });
