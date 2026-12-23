@@ -237,3 +237,4 @@ tests/
 - Expanded regression and end-to-end coverage
 - Enhanced reporting and diagnostics
 - Additional test data management
+--
