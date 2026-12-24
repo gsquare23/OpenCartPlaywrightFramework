@@ -60,7 +60,7 @@ pipeline {
 
         stage('Run UI Smoke Tests') {
             steps {
-                bat 'npx playwright test --grep="@smoke"'
+                bat 'npx playwright test --grep="@critical"'
             }
         }
     }
