@@ -1,6 +1,6 @@
-import { HeaderComponent } from '../../src/components/HeaderComponent';
-import { test, expect } from '../../src/fixtures/test-fixtures';
-import { homePageTestData } from '../../src/test-data/homepage.data';
+import { HeaderComponent } from '../../../src/components/HeaderComponent';
+import { test, expect } from '../../../src/fixtures/test-fixtures';
+import { homePageTestData } from '../../../src/test-data/homepage.data';
 
 
 test.describe('OpenCart Homepage smoke tests', () => {

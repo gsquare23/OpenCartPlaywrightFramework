@@ -68,8 +68,31 @@ pipeline {
     post {
 
         always {
+
+            echo 'Publishing test reports...'
+
+            junit(
+                testResults: 'test-results/junit.xml',
+                allowEmptyResults: true
+            )
+
+            publishHTML(target: [
+                reportName: 'Playwright HTML Report',
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
+
+            allure([
+                includeProperties: false,
+                jdk: '',
+                results: [[path: 'allure-results']]
+            ])
+
             archiveArtifacts(
-                artifacts: 'playwright-report/**, test-results/**',
+                artifacts: 'playwright-report/**, test-results/**, allure-results/**',
                 allowEmptyArchive: true
             )
         }
@@ -79,7 +102,7 @@ pipeline {
         }
 
         failure {
-            echo 'Playwright UI automation failed. Check the build logs and artifacts.'
+            echo 'Playwright UI automation failed. Check the build logs and reports.'
         }
     }
 }

@@ -22,9 +22,33 @@ export default defineConfig({
     ...(process.env.CI ? { workers: 2 } : {}),
     // Reporting
     reporter: [
-        ['list'],
-        ['html', { open: 'never' }]
+    ['list'],
+
+    [
+        'html',
+        {
+        outputFolder: 'playwright-report',
+        open: 'never'
+        }
     ],
+
+    [
+        'junit',
+        {
+        outputFile: 'test-results/junit.xml',
+        includeProjectInTestName: true
+        }
+    ],
+
+    [
+        'allure-playwright',
+        {
+        resultsDir: 'allure-results',
+        detail: true,
+        suiteTitle: false
+        }
+    ]
+],
 
     // Shared browser configuration
     use: {

@@ -7,7 +7,7 @@ export class ProductPage {
     private readonly page: Page;
     readonly homePage : HomePage;
     // Product details locators
-    private readonly productTitle: Locator;
+    public readonly productTitle: Locator;
     private readonly productPrice: Locator;
     private readonly productImage: Locator;
     private readonly productDescription: Locator;
@@ -75,4 +75,6 @@ export class ProductPage {
         await expect(this.successMessage).toBeVisible();
         await expect(this.successMessage).toContainText('Success');
     }
+
+    
 }
