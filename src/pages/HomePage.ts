@@ -8,6 +8,7 @@ export class HomePage {
 
     readonly header: HeaderComponent;
     readonly searchResults: Locator;
+    readonly firstProduct : Locator;
 
     constructor(page: Page) {
 
@@ -16,6 +17,8 @@ export class HomePage {
         this.header = new HeaderComponent(page);
 
         this.searchResults = page.locator('.product-thumb');
+
+        this.firstProduct = this.searchResults.first().locator('a').first();
     }
 
     // Navigate to homepage
@@ -26,11 +29,11 @@ export class HomePage {
         await this.page.goto('./');
     }
 
-    // Verify homepage logo visibility
-    async isLogoVisible(): Promise<boolean> {
+    // // Verify homepage logo visibility
+    // async isLogoVisible(): Promise<boolean> {
 
-        return await this.header.logo.isVisible();
-    }
+    //     return await this.header.logo.isVisible();
+    // }
 
     // Search for a product
     async searchProduct(productName: string): Promise<void> {
@@ -47,4 +50,17 @@ export class HomePage {
 
         return await this.searchResults.count();
     }
+    // Get prodcut Detials page
+    async getProductDetailsPage(productName: string): Promise<void>{
+        Logger.info(`Searching for product: ${productName}`);
+
+        await this.firstProduct.click();
+
+        Logger.info(`Search submitted for product: ${productName}`);
+    }
+
+  
+
 }
+
+

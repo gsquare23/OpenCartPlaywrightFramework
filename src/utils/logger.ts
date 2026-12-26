@@ -13,4 +13,11 @@ export class Logger {
         console.warn(`[WARN] ${new Date().toISOString()} - ${message}`);
     }
 
+    static debug(message: string): void {
+        if (process.env.DEBUG === 'true') {
+        console.debug(
+        `[DEBUG] ${new Date().toISOString()} - ${message}`);
+        }
+    }
+
 }

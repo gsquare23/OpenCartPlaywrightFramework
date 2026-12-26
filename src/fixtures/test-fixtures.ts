@@ -1,9 +1,13 @@
 import { test as base, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { Logger } from '../utils/logger';
+import { ProductPage } from '../pages/ProductPage';
+import { BasePage } from '../pages/BasePage';
 
 type TestFixtures = {
     homePage: HomePage;
+    productPage :ProductPage;
+    basePage:BasePage;
 };
 
 export const test = base.extend<TestFixtures>({
@@ -13,6 +17,21 @@ export const test = base.extend<TestFixtures>({
         const homePage = new HomePage(page);
 
         await use(homePage);
+    },
+
+     productPage: async ({ page }, use) => {
+
+        const productPage = new ProductPage(page);
+
+        await use(productPage);
+    },
+
+
+      basePage: async ({ page }, use) => {
+
+        const basePage = new BasePage(page);
+
+        await use(basePage);
     },
 
     page: async ({ page }, use, testInfo) => {
