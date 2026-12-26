@@ -15,7 +15,7 @@ test.describe('OpenCart Product Page Tests', () => {
     });
  test('should show product details', { tag: '@smoke' }, async ({ productPage }) => {
         await productPage.verifyProductPageIsDisplayed();
-        await expect.soft(productPage.productTitle).toContainText("productName");
+        await expect.soft(productPage.productTitle).toContainText(productName);
         await productPage.verifyProductPriceIsDisplayed();
         await productPage.verifyProductDescriptionIsDisplayed();
     });
